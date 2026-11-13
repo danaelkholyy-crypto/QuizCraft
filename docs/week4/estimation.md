@@ -44,7 +44,7 @@ We estimate effort, complexity and uncertainty, not hours. We use SCRUM-6 (taggi
 - If the Java/React setup takes longer than expected, we re-estimate after Sprint 1.
 
 ## 4. How we will review the estimates (Planning Poker at Sprint Planning)
-1. Read the story and its acceptance criteria out loud.
+1. The scrum Master reads the story and its acceptance criteria out loud.
 2. Ask about edge cases and dependencies.
 3. Everyone picks a card privately, then we reveal together.
 4. The highest and lowest estimates explain their reasoning.
