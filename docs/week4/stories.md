@@ -1,5 +1,6 @@
 # Practice Quiz Bank — User Stories
 **Team:** QuizCraft  
+**Product Owner:** Jessica Mosad | **Scrum Master:** Marina Emad      
 **Project:** Practice Quiz Bank  
 **Course:** SET 312 — Agile Software Engineering  
 **Backlog version:** Week 4
