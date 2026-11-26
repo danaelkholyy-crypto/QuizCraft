@@ -11,6 +11,11 @@ class ScholarshipPolicy:
         return hours * FEE_PER_HOUR * 0.5
 
 
+class SiblingPolicy:
+    def fee(self, hours):
+        return hours * 1200 * 0.9
+
+
 class InternationalPolicy:
     RATE = 2000
     SERVICE_FEE = 5000
@@ -23,6 +28,7 @@ POLICIES = {
     "regular": RegularPolicy(),
     "scholarship": ScholarshipPolicy(),
     "international": InternationalPolicy(),
+    "sibling": SiblingPolicy(),
 }
 
 
