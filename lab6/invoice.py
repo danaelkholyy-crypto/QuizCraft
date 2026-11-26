@@ -1,4 +1,5 @@
 FEE_PER_HOUR = 1200
+SIBLING_DISCOUNT = 0.10
 
 
 class RegularPolicy:
@@ -13,7 +14,8 @@ class ScholarshipPolicy:
 
 class SiblingPolicy:
     def fee(self, hours):
-        return hours * 1200 * 0.9
+        full_fee = hours * FEE_PER_HOUR
+        return full_fee - full_fee * SIBLING_DISCOUNT
 
 
 class InternationalPolicy:
