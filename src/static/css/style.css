@@ -1,0 +1,73 @@
+:root {
+    --primary: #76529B;
+    --primary-hover: #624182;
+    --secondary: #C4AEDB;
+    --accent: #D9B8C5;
+
+    --background: #F8F6FB;
+    --card-bg: #FFFFFF;
+    --border: #E8E0EF;
+
+    --text-dark: #382747;
+    --text-muted: #766D80;
+
+    --success: #91AE9A;
+    --warning: #E8C77A;
+    --danger: #D98282;
+}
+
+.my-profile-btn {
+    background-color: var(--secondary);
+    color: var(--text-dark);
+    border: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.my-profile-btn:hover {
+    background-color: var(--primary);
+    color: var(--accent);
+}
+
+.start-quiz-btn{
+    background-color: var(--primary);
+    color: var(--accent);
+}
+
+.start-quiz-btn:hover{
+    background-color: var(--primary-hover);
+    color: var(--accent);
+}
+
+.quiz-history-btn{
+    background-color: var(--secondary);
+    color: var(--text-dark);
+}
+
+.quiz-history-btn:hover{
+    background-color: var(--primary);
+    color: var(--accent);
+}
+
+.back-to-dashboard-btn,
+.submit-btn,
+.save-btn
+{
+    background-color: var(--primary);
+    color: var(--accent);
+    border: none;
+}
+
+.back-to-dashboard-btn:hover,
+.save-btn:hover,
+.submit-btn:hover
+{
+    background-color: var(--primary-hover);
+    color: var(--accent);
+}
+
+.view-details-btn{
+    background-color: var(--secondary);
+    color: var(--text-dark);
+}
