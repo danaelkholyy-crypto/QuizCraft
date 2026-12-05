@@ -16,9 +16,11 @@ Help students practise course topics using reliable multiple-choice questions th
 - Authentication, timed quizzes, recommendations, and analytics are not included in the MVP unless the team later prioritises them.
 
 ## Technology stack
-- Backend: Java (REST API)
-- Frontend: React, HTML and CSS
-- Database: to be chosen by the team before the first Sprint; test data only
+- Backend: Python and Django
+- Version Control: Git and GitHub
+- CI/CD: GitHub Actions
+- Project Management: Jira
+- Testing: Django Tests and Gherkin
 
 ## Backlog (16 user stories)
 Story IDs are the Jira issue keys (project key SCRUM).
@@ -30,21 +32,21 @@ Story IDs are the Jira issue keys (project key SCRUM).
 
 **Priority:** Must | **Story points:** 3
 
-**Acceptance criteria**
-- Given I am acting as a TA, when I submit a question with the required fields, then the system saves it as a draft.
-- A question must contain a question text and four answer options.
-- The TA must identify exactly one correct option.
-- If a required field is missing, the question is not saved and a clear validation message is shown.
+*Acceptance criteria*
+- Given I am acting as a TA, When I submit a valid question, Then the system saves it as a draft.
+- Given I am creating a question, When I submit it, Then the system requires question text and four answer options.
+- Given a question has four options, When I submit it, Then exactly one option must be marked as correct.
+- Given a required field is missing, When I submit the question, Then the system displays a validation message and does not save it.
 
 #### SCRUM-6 — Tag a question
 **As a** TA, **I want** to tag each question with a course and week/topic, **so that** students can practise the material they are studying.
 
 **Priority:** Must | **Story points:** 2
+*Acceptance criteria*
+- Given a question has no course or week/topic, When the TA submits it for review, Then the system prevents submission.
+- Given the TA selects a course and week/topic, When the question is saved, Then the selected tags are stored.
+- Given a question has saved tags, When the TA views the question, Then the course and week/topic are displayed
 
-**Acceptance criteria**
-- A question cannot be submitted for review without a course and week/topic.
-- The selected course and week/topic are stored with the question.
-- The course and week/topic are visible when the TA views the question.
 
 #### SCRUM-7 — Add an explanation
 **As a** TA, **I want** to add an explanation for the correct answer, **so that** students can understand why it is correct.
