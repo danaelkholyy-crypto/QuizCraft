@@ -149,7 +149,7 @@ def instructor_dashboard(request):
         questions = questions.filter(course_id=selected_course)
 
     if selected_week and selected_week.isdigit():
-      questions = questions.filter(week=int(selected_week))
+        questions = questions.filter(week=int(selected_week))
 
     if selected_status in ['pending', 'published', 'rejected', 'draft']:
         questions = questions.filter(status=selected_status)
