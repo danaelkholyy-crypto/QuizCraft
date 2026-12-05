@@ -1,12 +1,12 @@
-from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
-from .models import Question
-from .forms import QuestionForm
-from .models import Question, Course
+
 from quizzes.models import QuizAttempt
 
+from .forms import QuestionForm
+from .models import Course, Question
 
 
 @login_required
@@ -51,8 +51,6 @@ def add_question(request):
         'form': form
     }) 
 
-from django.shortcuts import get_object_or_404, redirect
-from django.views.decorators.http import require_POST
 
 
 @login_required
@@ -150,9 +148,8 @@ def instructor_dashboard(request):
     if selected_course:
         questions = questions.filter(course_id=selected_course)
 
-    if selected_week:
-        if selected_week.isdigit():
-            questions = questions.filter(week=int(selected_week))
+    if selected_week and selected_week.isdigit():
+      questions = questions.filter(week=int(selected_week))
 
     if selected_status in ['pending', 'published', 'rejected', 'draft']:
         questions = questions.filter(status=selected_status)

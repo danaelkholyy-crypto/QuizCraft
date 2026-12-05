@@ -1,9 +1,10 @@
-from django.test import TestCase
 from django.contrib.auth import get_user_model
+from django.test import TestCase
 from django.urls import reverse
 
 from question_bank.models import Course, Question
-from .models import QuizAttempt, QuizAnswer
+
+from .models import QuizAnswer, QuizAttempt
 
 User = get_user_model()
 

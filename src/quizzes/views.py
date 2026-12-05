@@ -1,12 +1,13 @@
 import random
 
-from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse
-
-from question_bank.models import Question, Course
-from .models import QuizAttempt, QuizAnswer
 from django.db import models
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+
+from question_bank.models import Course, Question
+
+from .models import QuizAnswer, QuizAttempt
 
 
 @login_required
