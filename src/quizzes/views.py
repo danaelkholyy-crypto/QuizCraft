@@ -18,29 +18,34 @@ def quiz_view(request, course_id):
 
     course = get_object_or_404(Course, id=course_id)
 
-    # Display quiz questions
     if request.method == 'GET':
 
-        questions = list(
-            Question.objects.filter(
-                course_id=course_id,
-                status='published'
-            )
+        selected_week = request.GET.get('week')
+
+        questions_query = Question.objects.filter(
+            course_id=course_id,
+            status='published'
         )
 
+        if selected_week and selected_week.isdigit():
+            questions_query = questions_query.filter(
+                week=int(selected_week)
+            )
+
+        questions = list(questions_query)
+
         if len(questions) < 10:
-         return render(request, 'quizzes/no_questions.html', {
-        'course': course,
-        'message': 'There are not enough published questions to start a quiz. You need at least 10 questions.'
-    })
+            return render(request, 'quizzes/no_questions.html', {
+                'course': course,
+                'message': (
+                    'There are not enough published questions '
+                    'to start a quiz. You need at least 10 questions.'
+                )
+            })
 
-        # Shuffle questions randomly
         random.shuffle(questions)
-
-        # Select maximum 10 questions
         questions = questions[:10]
 
-        # Save question IDs in session
         request.session['quiz_questions'] = [
             question.id for question in questions
         ]
@@ -50,7 +55,6 @@ def quiz_view(request, course_id):
             'questions': questions
         })
 
-    # Submit quiz answers
     elif request.method == 'POST':
 
         question_ids = request.session.get('quiz_questions', [])
@@ -62,7 +66,9 @@ def quiz_view(request, course_id):
         )
 
         if not question_ids or questions.count() != len(question_ids):
-            return HttpResponse("Quiz session expired. Please start again.")
+            return HttpResponse(
+                "Quiz session expired. Please start again."
+            )
 
         attempt = QuizAttempt.objects.create(
             student=request.user,
@@ -73,7 +79,6 @@ def quiz_view(request, course_id):
         correct_count = 0
 
         for question in questions:
-
             selected = request.POST.get(
                 f'question_{question.id}', ''
             )
@@ -90,14 +95,11 @@ def quiz_view(request, course_id):
                 is_correct=is_correct
             )
 
-        # Calculate score
         attempt.score = int(
             (correct_count / len(question_ids)) * 100 + 0.5
         )
-
         attempt.save()
 
-        # Clear quiz session
         del request.session['quiz_questions']
 
         return redirect('quiz_result', attempt_id=attempt.id)
