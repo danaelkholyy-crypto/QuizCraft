@@ -31,6 +31,8 @@
             background-color: #f1f2f6;
         }
     </style>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
@@ -53,13 +55,16 @@
         <div class="row mb-4">
 
             <div class="col-md-4">
-                <div class="card shadow-sm p-4">
+                <div class="card shadow-sm p-4 h-100">
                     <h6 class="text-muted">Pending Questions</h6>
-                    <h2>{{ pending_count }}</h2>
 
-                    <a href="{% url 'review_questions' %}" class="btn btn-warning mt-2">
-                        Review Questions
-                    </a>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0">{{ pending_count }}</h2>
+
+                        <a href="{% url 'review_questions' %}" class="btn" style="background-color: var(--primary); color: var(--accent);">
+                            Review Questions
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -95,8 +100,7 @@
                             <option value="">All Courses</option>
 
                             {% for course in courses %}
-                            <option value="{{ course.id }}"
-                                {% if selected_course == course.id|stringformat:"s" %}selected{% endif %}>
+                            <option value="{{ course.id }}" {% if selected_course == course.id|stringformat:"s" %}selected{% endif %}>
                                 {{ course.name }}
                             </option>
                             {% endfor %}
@@ -111,8 +115,7 @@
                             <option value="">All Weeks</option>
 
                             {% for week in "123456789012"|make_list %}
-                            <option value="{{ forloop.counter }}"
-                                {% if selected_week == forloop.counter|stringformat:"s" %}selected{% endif %}>
+                            <option value="{{ forloop.counter }}" {% if selected_week == forloop.counter|stringformat:"s" %}selected{% endif %}>
                                 Week {{ forloop.counter }}
                             </option>
                             {% endfor %}
@@ -191,9 +194,9 @@
 
                             <td>
                                 {% if question.created_by %}
-                                    {{ question.created_by.username }}
+                                {{ question.created_by.username }}
                                 {% else %}
-                                    Unknown
+                                Unknown
                                 {% endif %}
                             </td>
 
@@ -232,4 +235,5 @@
     </div>
 
 </body>
+
 </html>

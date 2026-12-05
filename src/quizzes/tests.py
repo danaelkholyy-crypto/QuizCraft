@@ -47,12 +47,37 @@ class QuizViewTests(TestCase):
         )
 
     def test_quiz_view_get(self):
+        for i in range(9):
+            Question.objects.create(
+                text=f'Test question {i}',
+                created_by=self.ta,
+                course=self.course,
+                week=1,
+                option_a='A',
+                option_b='B',
+                option_c='C',
+                option_d='D',
+                correct_answer='A',
+                status='published'
+            )
+
         response = self.client.get(
             reverse('quiz', args=[self.course.id])
         )
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, self.question.text)
+
+    def test_quiz_with_fewer_than_10_questions(self):
+        response = self.client.get(
+            reverse('quiz', args=[self.course.id])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            'not enough published questions'
+        )
 
     def test_quiz_without_questions(self):
         empty_course = Course.objects.create(

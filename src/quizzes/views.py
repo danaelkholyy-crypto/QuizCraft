@@ -27,10 +27,11 @@ def quiz_view(request, course_id):
             )
         )
 
-        if len(questions) == 0:
-            return render(request, 'quizzes/no_questions.html', {
-                'course': course
-            })
+        if len(questions) < 10:
+         return render(request, 'quizzes/no_questions.html', {
+        'course': course,
+        'message': 'There are not enough published questions to start a quiz. You need at least 10 questions.'
+    })
 
         # Shuffle questions randomly
         random.shuffle(questions)

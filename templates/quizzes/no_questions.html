@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>No Questions</title>
+    <meta charset="UTF-8">
+    <title>Quiz Unavailable</title>
 </head>
 
 <body>
-    <h2>No published questions available for this course.</h2>
+    <h2>Quiz Unavailable</h2>
+
+    <p>
+        {{ message|default:"There are not enough published questions available for this course." }}
+    </p>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
 </body>
 </html>

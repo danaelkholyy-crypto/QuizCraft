@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Review Questions - QuizCraft</title>
@@ -29,80 +30,83 @@
             color: white;
         }
     </style>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
 
-<nav class="navbar px-4 py-3">
-    <span class="text-white fw-bold fs-4">QuizCraft - Instructor</span>
-</nav>
+    <nav class="navbar px-4 py-3">
+        <span class="text-white fw-bold fs-4">QuizCraft - Instructor</span>
+    </nav>
 
-<div class="container py-5">
+    <div class="container py-5">
 
-    <h2 class="mb-2">Question Review</h2>
-    <p class="text-muted mb-4">
-        Review questions submitted by Teaching Assistants.
-    </p>
-
-    {% for question in questions %}
-
-    <div class="card question-card shadow-sm p-4 mb-4">
-
-        <h5>{{ question.text }}</h5>
-
-        <p class="text-muted">
-            Course: {{ question.course.name }} |
-            Week: {{ question.week }}
+        <h2 class="mb-2">Question Review</h2>
+        <p class="text-muted mb-4">
+            Review questions submitted by Teaching Assistants.
         </p>
 
-        <div class="mt-2">
-            <p>A. {{ question.option_a }}</p>
-            <p>B. {{ question.option_b }}</p>
-            <p>C. {{ question.option_c }}</p>
-            <p>D. {{ question.option_d }}</p>
+        {% for question in questions %}
+
+        <div class="card question-card shadow-sm p-4 mb-4">
+
+            <h5>{{ question.text }}</h5>
+
+            <p class="text-muted">
+                Course: {{ question.course.name }} |
+                Week: {{ question.week }}
+            </p>
+
+            <div class="mt-2">
+                <p>A. {{ question.option_a }}</p>
+                <p>B. {{ question.option_b }}</p>
+                <p>C. {{ question.option_c }}</p>
+                <p>D. {{ question.option_d }}</p>
+            </div>
+
+            <p>
+                <strong>Correct Answer:</strong>
+                {{ question.correct_answer }}
+            </p>
+
+            <p>
+                <strong>Explanation:</strong>
+                {{ question.explanation }}
+            </p>
+
+            <div class="d-flex gap-2">
+
+                <form method="POST" action="{% url 'update_question_status' question.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="approve">
+                    <button type="submit" class="btn btn-approve">
+                        Approve
+                    </button>
+                </form>
+
+                <form method="POST" action="{% url 'update_question_status' question.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="reject">
+                    <button type="submit" class="btn btn-reject">
+                        Reject
+                    </button>
+                </form>
+
+            </div>
+
         </div>
 
-        <p>
-            <strong>Correct Answer:</strong>
-            {{ question.correct_answer }}
-        </p>
+        {% empty %}
 
-        <p>
-            <strong>Explanation:</strong>
-            {{ question.explanation }}
-        </p>
-
-        <div class="d-flex gap-2">
-
-            <form method="POST" action="{% url 'update_question_status' question.id %}">
-                {% csrf_token %}
-                <input type="hidden" name="action" value="approve">
-                <button type="submit" class="btn btn-approve">
-                    Approve
-                </button>
-            </form>
-
-            <form method="POST" action="{% url 'update_question_status' question.id %}">
-                {% csrf_token %}
-                <input type="hidden" name="action" value="reject">
-                <button type="submit" class="btn btn-reject">
-                    Reject
-                </button>
-            </form>
-
+        <div class="alert alert-info">
+            No questions waiting for review.
         </div>
 
+        {% endfor %}
+
     </div>
-
-    {% empty %}
-
-    <div class="alert alert-info">
-        No questions waiting for review.
-    </div>
-
-    {% endfor %}
-
-</div>
 
 </body>
+
 </html>

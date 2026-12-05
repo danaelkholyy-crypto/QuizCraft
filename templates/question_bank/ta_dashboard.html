@@ -31,6 +31,8 @@
             font-weight: bold;
         }
     </style>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
@@ -105,7 +107,7 @@
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-primary w-100">
                     Continue
                 </button>
 
