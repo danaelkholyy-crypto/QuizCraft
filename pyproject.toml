@@ -1,5 +1,5 @@
 [tool.ruff]
-exclude = ["migrations"]
+extend-exclude = ["**/migrations/**"]
 
 [tool.ruff.lint]
-ignore = ["RUF012"]
+ignore = ["RUF012", "EXE001"]
