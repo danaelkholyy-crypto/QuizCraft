@@ -12,31 +12,55 @@ We are building it for the SET 312 Agile Software Engineering team project (idea
 - Jessica Mosad: Product Owner
 - Marina Emad: Scrum Master
 
-## Tech stack
+## Tech Stack
 
-- Backend: Java
-- Frontend: React, HTML and CSS
+- Backend: Python and Django
+- Version Control: Git and GitHub
+- CI/CD: GitHub Actions
+- Project Management: Jira
+- Testing: Django Tests and Gherkin
 
-## Project links
+## Main Features
 
+- TAs create multiple-choice questions.
+- Instructors review and publish questions.
+- Students take random 10-question quizzes.
+- Students view scores and answer explanations.
+- Students track their quiz history by topic.
+
+## Project Links
+
+- GitHub: https://github.com/danaelkholyy-crypto/QuizCraft
 - Jira: https://danaelkholyy.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
-- Documentation: see the `docs/` folder (week 4 backlog, estimation and sprint forecast are in `docs/week4/`)
+- Public Application URL: To be added after deployment.
 
-## Project status
+## Documentation
 
-**Current phase:** Planning (Week 4). No code has been written yet.
+- [Definition of Done](docs/definition-of-done.md)
+- [Sprint 4 Retrospective](docs/sprint-4-retro.md)
+- [User Feedback](docs/user-feedback.md)
+- [AI Usage Log](docs/ai-log.md)
+- [User Stories](docs/week4/stories.md)
+- [Estimation](docs/week4/estimation.md)
+- [Sprint Forecast](docs/week4/forecast.md)
 
-- The product backlog is ready: 16 user stories (SCRUM-5 to SCRUM-20) covering the TA, instructor and student flows.
-- Stories are estimated with Fibonacci story points, 45 points in total.
-- The estimates are initial. We will review them with Planning Poker at Sprint Planning.
-- Next step: Sprint 1 planning, then setting up the Java backend and the React frontend.
+## Project Status
 
-Details are in `docs/week4/`.
+- Django application code is available.
+- Automated tests have been added.
+- GitHub Actions CI pipeline is configured.
+- The project backlog contains 16 user stories.
+- Project documentation has been added.
+- Final evaluation preparation is in progress.
 
-## How to run
+## How to Run
 
-Coming soon.
+The application uses the Django framework.
+Detailed setup commands will be added after verification.
 
-## How to test
+## How to Test
 
-Coming soon.
+Automated tests are available in the repository.
+GitHub Actions is configured for continuous integration.
+Testing commands and final results will be added
+after verification.
