@@ -8,8 +8,7 @@ We are building it for the SET 312 Agile Software Engineering team project (idea
 
 - Dana Khaled: Developer
 - Shahd Mohamed: Developer
-- Jana Afify: Developer
-- Jessica Mosad: Product Owner
+- Jana Afify: Product Owner
 - Marina Emad: Scrum Master
 
 ## Tech Stack
@@ -32,8 +31,7 @@ We are building it for the SET 312 Agile Software Engineering team project (idea
 
 - GitHub: https://github.com/danaelkholyy-crypto/QuizCraft
 - Jira: https://danaelkholyy.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
-- Public Application URL: To be added after deployment.
-
+- Public Application URL: https://danaelkholy.pythonanywhere.com
 ## Documentation
 
 - [Definition of Done](docs/definition-of-done.md)
